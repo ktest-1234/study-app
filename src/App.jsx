@@ -35,7 +35,7 @@ function PublicRoute({ isAuthenticated, isCheckingAuth }) {
     }
 
     if (isAuthenticated) {
-        return <Navigate to="/" replace />;
+        return <Navigate to="/dashboard" replace />;
     }
     return <Outlet />;
 }
@@ -54,15 +54,16 @@ function App() {
 
     return(
         <BrowserRouter>
-             <Routes>
-                 <Route element={ <ProtectedRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
-                     <Route path="/" element={<HomeProfile />} />
-                 </Route>
-                 <Route element={ <PublicRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
-                     <Route path="/login" element={<Login />} />
-                     <Route path="/signup" element={<Signup />} />
-                 </Route>
-             </Routes>
+            <Routes>
+                <Route element={ <ProtectedRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
+                    <Route path="/" element={<Navigate to={'/dashboard'} replace/>}/>
+                    <Route path="/dashboard" element={<HomeProfile />} />
+                </Route>
+                <Route element={ <PublicRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/signup" element={<Signup />} />
+                </Route>
+            </Routes>
         </BrowserRouter>
     )
 }

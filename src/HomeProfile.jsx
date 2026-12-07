@@ -9,11 +9,16 @@ import { AuthContext } from './AuthContext'
 import { handleDeleteRequest } from './fetch_api'
 import { motion as m, useDragControls } from 'framer-motion'
 import { div } from 'framer-motion/client'
+import { Navigate } from 'react-router-dom'
 
 
-function NavigationButton({ icon: Icon, name }){
+function NavigationButton({ icon: Icon, name, path }){
+    function handleRouteChange(e, path){
+        e.preventDefault();
+        <Navigate to={path}/>
+    }
     return (
-        <button className='col-start-1 bg-blue-700 hover:bg-blue-950 inline-flex items-baseline h-[50px] hover:cursor-pointer transition-colors duration-100 gap-1'>
+        <button className='col-start-1 bg-blue-700 hover:bg-blue-950 inline-flex items-baseline h-[50px] hover:cursor-pointer transition-colors duration-100 gap-1' onClick={(e) => handleRouteChange(e, path)}>
             <Icon className='w-3 h-3 ml-2' />
             {name}
         </button>
@@ -64,11 +69,12 @@ function HeroSection({ onDrag, dragRef }){
             <div className='col-start-1'></div>
 
             <NavigationButton icon={MdOutlineDashboard} name='Dashboard'/>
-            <NavigationButton icon={FaTasks} name='Tasks'/>
+            <NavigationButton icon={MdOutlineDashboard} name='My Library'/>
+            <NavigationButton icon={FaTasks} name='My Courses'/>
             <NavigationButton icon={FaSearch} name='Find Courses' />
-            <NavigationButton icon={GiProgression} name='Statistics' />
-            <NavigationButton icon={LuCalendarDays} name='Calendar' />
+            <NavigationButton icon={GiProgression} name='My Progress' />
 
+            <div className='col-start-1'></div>
             <div className='col-start-1'></div>
 
             <NavigationButton icon={MdSettings} name='Settings' />
