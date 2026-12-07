@@ -1,6 +1,6 @@
 import Login from "./Login";
 import Signup from "./Signup";
-import HomeProfile from "./HomeProfile";
+import VerticalNavigationBar from "./VerticalNavigationBar";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Outlet } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
@@ -57,7 +57,7 @@ function App() {
             <Routes>
                 <Route element={ <ProtectedRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
                     <Route path="/" element={<Navigate to={'/dashboard'} replace/>}/>
-                    <Route path="/dashboard" element={<HomeProfile />} />
+                    <Route path="/dashboard" element={<VerticalNavigationBar />} />
                 </Route>
                 <Route element={ <PublicRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
                     <Route path="/login" element={<Login />} />
