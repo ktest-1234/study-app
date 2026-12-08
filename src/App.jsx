@@ -1,5 +1,5 @@
-import Login from "./Login";
-import Signup from "./Signup";
+import Login from "./LoginPage";
+import Signup from "./SignupPage";
 import VerticalNavigationBar from "./VerticalNavigationBar";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Outlet } from "react-router-dom";
@@ -7,11 +7,11 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { checkAccessToken } from "./authTokenApi";
 import LoadingPage from './LoadingPage'
-import Settings from "./Settings";
-import Dashboard from "./Dashboard"
-import MyCourses from "./MyCourses"
-import MyLibrary from "./MyLibrary"
-import ExploreCourses from "./ExploreCourses"
+import Settings from "./SettingsPage";
+import Dashboard from "./DashboardPage"
+import MyCourses from "./MyCoursesPage"
+import MyLibrary from "./MyLibraryPage"
+import ExploreCourses from "./ExploreCoursesPage"
 
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
