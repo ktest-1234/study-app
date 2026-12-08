@@ -1,4 +1,3 @@
-import { FaListCheck } from "react-icons/fa6";
 import { handlePostRequest } from "./fetch_api";
 
 export async function obtainNewTokens(email, password){

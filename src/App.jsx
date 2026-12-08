@@ -7,6 +7,12 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { checkAccessToken } from "./authTokenApi";
 import LoadingPage from './LoadingPage'
+import Settings from "./Settings";
+import Dashboard from "./Dashboard"
+import MyCourses from "./MyCourses"
+import MyLibrary from "./MyLibrary"
+import ExploreCourses from "./ExploreCourses"
+
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -54,22 +60,26 @@ function App() {
 
     return(
         <BrowserRouter>
-            <VerticalNavigationBar authenticated={authState.isAuthenticated}/>
-            <Routes>
-                <Route element={ <ProtectedRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
-                    <Route path="/" element={<Navigate to={'/dashboard'} replace/>}/>
-                    <Route path="/dashboard" element={<h2>Dashboard</h2>} />
-                    <Route path="/myCourses" element={<h2>My Courses</h2>} />
-                    <Route path="/myLibrary" element={<h2>My Library</h2>} />
-                    <Route path="/exploreCourses" element={<h2>Explore Courses</h2>} />
-                    <Route path="/practise" element={<h2>Practise</h2>} />
-                    <Route path="/mySettings" element={<h2>Settings</h2>} />
-                </Route>
-                <Route element={ <PublicRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/signup" element={<Signup />} />
-                </Route>
-            </Routes>
+            <div className="flex min-h-screen w-full">
+                <VerticalNavigationBar authenticated={authState.isAuthenticated}/>
+                <div className="flex-1 min-w-0">
+                    <Routes>
+                        <Route element={ <ProtectedRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
+                            <Route path="/" element={<Navigate to={'/dashboard'} replace/>}/>
+                            <Route path="/dashboard" element={<Dashboard />} />
+                            <Route path="/myCourses" element={<MyCourses />} />
+                            <Route path="/myLibrary" element={<MyLibrary />} />
+                            <Route path="/exploreCourses" element={<ExploreCourses />} />
+                            <Route path="/practise" element={<></>} />
+                            <Route path="/mySettings" element={<Settings />} />
+                        </Route>
+                        <Route element={ <PublicRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
+                            <Route path="/login" element={<Login />} />
+                            <Route path="/signup" element={<Signup />} />
+                        </Route>
+                    </Routes>
+                </div>
+            </div>
         </BrowserRouter>
     )
 }

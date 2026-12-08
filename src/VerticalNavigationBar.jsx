@@ -154,7 +154,7 @@ export default function VerticalNavigationBar({ authenticated }){
         return <></>;
     }
     return (
-        <div style={{"--nav-width": (!isCollapsed ? "300px" : "50px")}} className="flex flex-col gap-2 shadow-md h-screen w-[--nav-width]">
+        <div style={{"--nav-width": (!isCollapsed ? "300px" : "50px")}} className="flex flex-col gap-2 shadow-xl h-screen w-[--nav-width]">
             <div className="">
 
             </div>
@@ -163,6 +163,11 @@ export default function VerticalNavigationBar({ authenticated }){
             <VerticalNavigationButton buttonLabel='My Library' buttonIcon={FaBookOpen} isCollapsed={isCollapsed} toDestination={'/myLibrary'}/>
             <VerticalNavigationButton buttonLabel='Explore Courses' buttonIcon={MdOutlineExplore} isCollapsed={isCollapsed} toDestination={'/exploreCourses'}/>
             <VerticalNavigationButton buttonLabel='Practise' buttonIcon={FaBoltLightning} isCollapsed={isCollapsed} toDestination={'/practise'}/>
+
+            <div className='h-10'></div>
+            <div className='h-10'></div>
+            <div className='h-10'></div>
+
             <VerticalNavigationButton buttonLabel='Settings' buttonIcon={MdSettings} isCollapsed={isCollapsed} toDestination={'/mySettings'}/>
             <VerticalNavigationButton buttonLabel='Logout' buttonIcon={MdLogout} isCollapsed={isCollapsed} buttonOnClicked={() => {
                 async function Logout(){
@@ -172,7 +177,7 @@ export default function VerticalNavigationBar({ authenticated }){
                 Logout();
             }}/>
             <button className='p-2 bg-white text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200 h-10 rounded-md' onClick={() => setIsCollapsed(!isCollapsed)}>
-                {isCollapsed ? <FaAngleDoubleRight className='w-4 h-4 ml-2' /> : <FaAngleDoubleLeft className='w-4 h-4 ml-2' />}
+                {isCollapsed ? <FaAngleDoubleRight className='w-4 h-4 ml-2' /> : <div className='inline-flex items-center gap-2 font-light'><FaAngleDoubleLeft className='w-4 h-4' /> Collapse Panel</div>}
             </button>
         </div>
     );
