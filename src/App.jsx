@@ -7,11 +7,11 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { checkAccessToken } from "./authTokenApi";
 import LoadingPage from './LoadingPage'
-import Settings from "./SettingsPage";
-import Dashboard from "./DashboardPage"
-import MyCourses from "./MyCoursesPage"
-import MyLibrary from "./MyLibraryPage"
-import ExploreCourses from "./ExploreCoursesPage"
+import SettingsPage from "./SettingsPage";
+import DashboardPage from "./DashboardPage"
+import MyCoursesPage from "./MyCoursesPage"
+import MyLibraryPage from "./MyLibraryPage"
+import ExploreCoursesPage from "./ExploreCoursesPage"
 
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -66,12 +66,12 @@ function App() {
                     <Routes>
                         <Route element={ <ProtectedRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
                             <Route path="/" element={<Navigate to={'/dashboard'} replace/>}/>
-                            <Route path="/dashboard" element={<Dashboard />} />
-                            <Route path="/myCourses" element={<MyCourses />} />
-                            <Route path="/myLibrary" element={<MyLibrary />} />
-                            <Route path="/exploreCourses" element={<ExploreCourses />} />
+                            <Route path="/dashboard" element={<DashboardPage />} />
+                            <Route path="/myCourses" element={<MyCoursesPage />} />
+                            <Route path="/myLibrary" element={<MyLibraryPage />} />
+                            <Route path="/exploreCourses" element={<ExploreCoursesPage />} />
                             <Route path="/practise" element={<></>} />
-                            <Route path="/mySettings" element={<Settings />} />
+                            <Route path="/mySettings" element={<SettingsPage />} />
                         </Route>
                         <Route element={ <PublicRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
                             <Route path="/login" element={<Login />} />

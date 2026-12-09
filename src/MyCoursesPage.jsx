@@ -1,8 +1,26 @@
-export default function MyCourses(){
+import { FaPlus } from "react-icons/fa";
+
+export default function MyCoursesPage(){
     return (
-        <div className="flex flex-col p-6 gap-6">
+        <div className="p-6">
             <h2 className="text-black font-mono font-bold text-3xl">My Courses</h2>
-            <button className="rounded-md shadow-md size-10 bg-blue-950"></button>
+            <div className="grid grid-flow-col grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
+                <button className="inline-flex flex-row p-2 gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center mt-5 text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200">
+                    <FaPlus className="w-4 h-4"/>1
+                </button>
+                <button className="inline-flex flex-row p-2 gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center mt-5 text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200">
+                    <FaPlus className="w-4 h-4"/>2
+                </button>
+                <button className="inline-flex flex-row p-2 gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center mt-5 text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200">
+                    <FaPlus className="w-4 h-4"/>3
+                </button>
+                <button className="inline-flex flex-row p-2 gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center mt-5 text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200">
+                    <FaPlus className="w-4 h-4"/>4
+                </button>
+                <button className="inline-flex flex-row p-2 gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center mt-5 text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200">
+                    <FaPlus className="w-4 h-4"/>4
+                </button>
+            </div>
         </div>
     );
 };

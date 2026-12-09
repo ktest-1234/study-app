@@ -1,3 +1,3 @@
-export default function ExploreCourses(){
+export default function ExploreCoursesPage(){
     return <></>
 };

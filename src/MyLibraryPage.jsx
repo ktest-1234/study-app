@@ -1,3 +1,3 @@
-export default function MyLibrary(){
+export default function MyLibraryPage(){
     return <></>
 };
