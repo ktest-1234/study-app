@@ -154,7 +154,7 @@ export default function VerticalNavigationBar({ authenticated }){
         return <></>;
     }
     return (
-        <div style={{"--nav-width": (!isCollapsed ? "300px" : "50px")}} className="flex flex-col gap-2 shadow-xl h-screen w-[--nav-width]">
+        <div style={{"--nav-width": (!isCollapsed ? "300px" : "50px")}} className="flex flex-col gap-2 shadow-xl h-screen w-[--nav-width] sticky z-[1000] top-0">
             <div className="">
 
             </div>

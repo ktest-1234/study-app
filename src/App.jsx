@@ -62,7 +62,7 @@ function App() {
         <BrowserRouter>
             <div className="flex min-h-screen w-full">
                 <VerticalNavigationBar authenticated={authState.isAuthenticated}/>
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 scroll-smooth">
                     <Routes>
                         <Route element={ <ProtectedRoute isAuthenticated={authState.isAuthenticated} isCheckingAuth={isCheckingAuth} /> }>
                             <Route path="/" element={<Navigate to={'/dashboard'} replace/>}/>
