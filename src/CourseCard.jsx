@@ -5,7 +5,8 @@ export default function CourseCard({title, description, category, bgColor, icon:
             <h2 className="font-bold text-xl text-gray-900 mt-2">{title}</h2>
             <p className="font-mono text-sm font-semibold text-gray-900 mt-1">{description}</p>
             {/*Progress Bar*/}
-            <div className="w-[18rem] h-2 rounded-full bg-gray-100 overflow-hidden mb-2">
+
+            <div className="w-[18rem] h-2 rounded-full bg-gray-300 overflow-hidden mb-2">
                 <div
                     className="h-full rounded-full bg-[var(--bg-color)]"
                     style={{ width: `${Math.round((lessonsCompleted / lessonsTotal) * 100)}%`, "--bg-color":bgColor}}

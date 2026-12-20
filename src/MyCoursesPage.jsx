@@ -5,6 +5,7 @@ export default function MyCoursesPage(){
     return (
         <div className="p-6">
             <h2 className="text-black font-mono font-bold text-3xl">My Courses</h2>
+            <hr className="border-t-2 border-gray-200 border-solid"/>
             <div className="flex flex-wrap gap-[1rem]">
                 <CourseCard 
                     title="Course 1" 
@@ -19,6 +20,13 @@ export default function MyCoursesPage(){
                     bgColor="#7f1d1d"
                     lessonsCompleted={1}
                     lessonsTotal={5}
+                />
+                <CourseCard 
+                    title="Course 3" 
+                    description="This is the third example course only for testing purposes."
+                    bgColor="#14532d"
+                    lessonsCompleted={6}
+                    lessonsTotal={20}
                 />
             </div>
         </div>
