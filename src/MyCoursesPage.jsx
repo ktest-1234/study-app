@@ -7,8 +7,13 @@ import { SiSagemath } from "react-icons/si";
 export default function MyCoursesPage(){
     return (
         <div className="p-6">
-            <h2 className="text-black font-mono font-bold text-3xl">My Courses</h2>
-            <div className="flex flex-wrap gap-[1rem] mt-">
+            <h2 className="text-black font-mono font-bold text-3xl mb-4">My Courses</h2>
+            <div className="flex flex-wrap gap-[1rem]">
+                {/* Add new course */}
+                <div className="inline-flex grow basis-[16rem] max-w-[20rem] h-[25rem] flex-col gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center text-center outline-dashed outline-4 outline-gray-400">
+                    <FaPlus />
+                </div>
+                {/* Current Courses */}
                 <CourseCard 
                     title="Course 1" 
                     category="Science"
