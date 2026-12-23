@@ -10,9 +10,11 @@ export default function MyCoursesPage(){
             <h2 className="text-black font-mono font-bold text-3xl mb-4">My Courses</h2>
             <div className="flex flex-wrap gap-[1rem]">
                 {/* Add new course */}
-                <div className="inline-flex grow basis-[16rem] max-w-[20rem] h-[25rem] flex-col gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center text-center outline-dashed outline-4 outline-gray-400">
+                <button 
+                    className="flex fixed bottom-[24px] right-[24px] size-14 p-2 bg-white text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200 rounded-xl shadow-md justify-center items-center"
+                >
                     <FaPlus />
-                </div>
+                </button>
                 {/* Current Courses */}
                 <CourseCard 
                     title="Course 1" 

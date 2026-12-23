@@ -2,7 +2,7 @@ from django.db import models
 
 
 # Create your models here.
-class Course(models.model):
+class Course(models.Model):
     title = models.TextField(max_length=10, null=False)
     description = models.TextField(max_length=30, null=False)
     category = models.TextField(max_length=10, null=False)

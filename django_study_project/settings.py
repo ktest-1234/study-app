@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "auth_app",
+    "course_app",
 ]
 
 # this allows any hosts coming from any domain
