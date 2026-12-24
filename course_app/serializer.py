@@ -8,4 +8,6 @@ class CourseSerializer(ModelSerializer):
         fields = ("id", "title", "description", "category", "bg_color", "lessons_completed", "total_lessons", "icon")
 
     def create(self, validated_data):
-        ...
+        created_model = self.Meta.model.objects.create(**validated_data)
+        created_model.save()
+
