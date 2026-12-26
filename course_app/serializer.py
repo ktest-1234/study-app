@@ -11,3 +11,4 @@ class CourseSerializer(ModelSerializer):
         created_model = self.Meta.model.objects.create(**validated_data)
         created_model.save()
 
+
