@@ -1,4 +1,4 @@
-import { FaPlus } from "react-icons/fa";
+import SearchBar from "./SearchBar";
 import CourseCard from "./CourseCard"
 import { GiMaterialsScience } from "react-icons/gi";
 import { FaEarthAsia } from "react-icons/fa6";
@@ -7,14 +7,15 @@ import { SiSagemath } from "react-icons/si";
 export default function MyCoursesPage(){
     return (
         <div className="p-6">
-            <h2 className="text-black font-mono font-bold text-3xl mb-4">My Courses</h2>
-            <div className="flex flex-wrap gap-[1rem]">
-                {/* Add new course */}
-                <button 
-                    className="flex fixed bottom-[24px] right-[24px] size-14 p-2 bg-white text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200 rounded-xl shadow-md justify-center items-center"
-                >
-                    <FaPlus />
-                </button>
+            {/* <h2 className="text-black font-mono font-bold text-3xl">My Courses</h2> */}
+            
+            {/*Search bar*/}
+            <SearchBar placeholderText="Search my courses" searchButtonOnClick={() => {}}/>
+
+            {/*Category dropdowns*/}
+            
+
+            <div className="flex flex-wrap [&>*]:mt-4 [&>*]:mb-4 [&>*]:mr-4">
                 {/* Current Courses */}
                 <CourseCard 
                     title="Course 1" 
