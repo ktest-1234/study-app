@@ -32,6 +32,7 @@ urlpatterns = [
     path('api/token/blacklist/', TokenBlacklistView.as_view()),
 
     path('api/auth/', include('auth_app.urls')),
+    path('api/courses/', include('course_app.urls')),
     
     re_path(r'^.*$', ensure_csrf_cookie(TemplateView.as_view(template_name='index.html')), name='index') # This must be last
 ]

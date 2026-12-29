@@ -4,7 +4,7 @@ from .views import CourseViewSet
 
 router = DefaultRouter()
 
-router.register("courses", CourseViewSet, basename="course")
+router.register("", CourseViewSet, basename="course")
 
 urlpatterns = [
     path('', include(router.urls))
