@@ -1,6 +1,6 @@
 export default function CourseCard({title, description, category, bgColor, icon: Icon, lessonsCompleted, lessonsTotal }){
     return (
-        <div className="inline-flex grow basis-[16rem] max-w-[20rem] h-[25rem] flex-col gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center text-center">
+        <div className="inline-flex grow basis-[16rem] max-w-[22rem] h-[25rem] flex-col gap-2 rounded-md shadow-xl bg-slate-100 items-center justify-center text-center">
             <div style={{"--bg-color":`${bgColor}`}} className="bg-[--bg-color] opacity-100 rounded-md w-full h-[15rem]" />
             <h2 className="inline-flex items-baseline flex-row font-bold text-xl text-gray-900 mt-2"><Icon className="w-6 h-6 ml-2 mr-2" />{category} | {title}</h2>
             <p className="font-mono text-sm font-semibold text-gray-900 mt-1 p-1">{description}</p>
