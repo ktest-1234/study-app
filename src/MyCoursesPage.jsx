@@ -2,21 +2,24 @@ import SearchBar from "./SearchBar";
 import CourseCard from "./CourseCard"
 import { GiMaterialsScience } from "react-icons/gi";
 import { FaEarthAsia } from "react-icons/fa6";
+import { FaTasks, FaPlus } from "react-icons/fa";
 import { SiSagemath } from "react-icons/si";
 import { handleDeleteRequest, handlePostRequest, handleGetRequest } from "./fetch_api"
 import { useEffect, useRef, useState } from "react";
-import { TailSpin } from "react-loader-spinner";
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function getIcon({ iconNum }){
-    if (iconNum == "2") {
-        return GiMaterialsScience;
-    } else if (iconNum == "3") {
-        return SiSagemath;
-    } else {
-        return FaEarthAsia;
+function getIcon(iconNum){
+    console.log(iconNum);
+    if (!iconNum) {
+        return FaTasks;
     }
+    const icons = [
+        {index: 1, icon: FaTasks},
+        {index: 2, icon: GiMaterialsScience},
+        {index: 3, icon: SiSagemath},
+        {index: 4, icon: FaEarthAsia},
+    ]
+
+    return icons.find((item) => (item.index === Number(iconNum)))?.icon;
 }
 
 function RenderedCourses({ courses, finishGetCourses}){
@@ -50,7 +53,7 @@ export default function MyCoursesPage(){
 
     useEffect(() => {
         const fetchData = async () => {
-            await delay(1000);
+            setFinishGetCourses(false);
             const response = await handlePostRequest({
                 title:null,
                 category:searchInput,
@@ -74,6 +77,16 @@ export default function MyCoursesPage(){
             <SearchBar 
                 placeholderText="Search my courses"
                 searchOnInput={setSearchInput} 
+                additionalButtons={
+                    <>
+                        <button 
+                            className="flex w-[3rem] h-[3rem] justify-center items-center text-black hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:duration-200 rounded-md shadow-md" 
+                            onClick={() => {}}
+                        >
+                            <FaPlus className="w-4 h-4"/>
+                        </button>
+                    </>
+                }
             />
 
             <div className="flex flex-wrap [&>*]:mt-4 [&>*]:mb-4 [&>*]:mr-4">
